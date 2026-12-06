@@ -2,13 +2,13 @@ package deflate
 
 import (
 	"bytes"
-	"math/rand"
+	"crypto/rand"
 	"testing"
 )
 
 func randomBytes(n uint) []byte {
 	r := make([]byte, n)
-	rand.Read(r)
+	_, _ = rand.Read(r)
 	return r
 }
 

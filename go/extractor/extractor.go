@@ -37,7 +37,7 @@ func LoadAndParseFeatureJSON(path string) ([]FeaturesMap, error) {
 	if err != nil {
 		return nil, fmt.Errorf("os.Open(%q): %w", path, err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	return ParseFeaturesJSON(f)
 }

@@ -65,7 +65,7 @@ func (i Image) Encode() ([]byte, error) {
 		buf = append(buf, 0)
 	}
 
-	b := i.Image.Bounds()
+	b := i.Bounds()
 	// computing relative bounds. NB that the y-bounds reflect the reversing
 	// of the rows (see also bmpPixels).
 	buf = append(buf,
