@@ -47,12 +47,13 @@ type FieldsGroup interface {
 // │   └── bax <> Field 0 ──┤          |
 // │                        │          |
 // └── FOO                  │          |
-//     ├── bar <> Field 1 ──┘          |
-//     │                    Bucket 1 ──┘
-//     ├── foo <> Field 0 ──┘
-//     |                               BucketStorage 1
-//     │                    Bucket 0 ──┘
-//     └── qux <> Field 0 ──┘
+//
+//	├── bar <> Field 1 ──┘          |
+//	│                    Bucket 1 ──┘
+//	├── foo <> Field 0 ──┘
+//	|                               BucketStorage 1
+//	│                    Bucket 0 ──┘
+//	└── qux <> Field 0 ──┘
 func WriteSequentialStorageMapping[G FieldsGroup, S BucketStorage](name string, groups []G, stores []S, w io.Writer) error {
 	return sequentialStorageMappingTmpl.Execute(w,
 		struct {
