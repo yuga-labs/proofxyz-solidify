@@ -90,8 +90,8 @@ library BucketStorageLib {
         uint256 index
     ) internal view returns (FieldCoordinates memory) {
         uint256 globalFieldId = _computeAbsoluteFieldIdFromGroups(
-            fieldGroupSizes, fieldGroupId, index
-        );
+                fieldGroupSizes, fieldGroupId, index
+            );
         return locateByAbsoluteFieldId(bundle, globalFieldId);
     }
 
@@ -134,7 +134,9 @@ library BucketStorageLib {
         }
 
         return FieldCoordinates({
-            bucket: BucketCoordinates({storageId: storageId, bucketId: bucketId}),
+            bucket: BucketCoordinates({
+                storageId: storageId, bucketId: bucketId
+            }),
             fieldId: localFieldId
         });
     }

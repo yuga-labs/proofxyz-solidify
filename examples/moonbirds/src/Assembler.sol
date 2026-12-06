@@ -170,8 +170,9 @@ contract Assembler {
         if (useProofBackground) {
             // Ignore the alpha info since we know that it will be zero.
             (bytes memory bgrPixelsProof,) = assetStorageManger.loadLayer(
-                LayerType.Special, 0
-            ).popByteFront();
+                    LayerType.Special, 0
+                )
+                .popByteFront();
 
             // The layer rectangle information can be ignored for backgrounds
             // because the fill the whole frame.
@@ -201,8 +202,9 @@ contract Assembler {
         // Load background gradient
         // Ignore the alpha info. See above
         (bytes memory bgrPixels,) = assetStorageManger.loadLayer(
-            LayerType.Gradients, f.background - 8
-        ).popByteFront();
+                LayerType.Gradients, f.background - 8
+            )
+            .popByteFront();
 
         // Ignoring the rectangle info again. See above.
         (bgrPixels,) = bgrPixels.popDWORDFront();
@@ -223,8 +225,9 @@ contract Assembler {
         }
 
         (bytes memory data, bytes1 info) = assetStorageManger.loadLayer(
-            layerType, layerValue - 1
-        ).popByteFront();
+                layerType, layerValue - 1
+            )
+            .popByteFront();
 
         (bytes memory abgrPixels, bytes4 rect_) = data.popDWORDFront();
 

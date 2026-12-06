@@ -6,13 +6,16 @@ import "forge-std/Test.sol";
 import "forge-std/console2.sol";
 import "./TestLib.sol";
 
-import {FeaturesStorageManager} from
-    "moonbirds-inchain/FeaturesStorageManager.sol";
-import {FeaturesStorageDeployer} from
-    "moonbirds-inchain/gen/FeaturesStorageDeployer.sol";
+import {
+    FeaturesStorageManager
+} from "moonbirds-inchain/FeaturesStorageManager.sol";
+import {
+    FeaturesStorageDeployer
+} from "moonbirds-inchain/gen/FeaturesStorageDeployer.sol";
 
-import {FeaturesStorageMapping} from
-    "moonbirds-inchain/gen/FeaturesStorageMapping.sol";
+import {
+    FeaturesStorageMapping
+} from "moonbirds-inchain/gen/FeaturesStorageMapping.sol";
 import {FeaturesLoader} from "../script/FeaturesLoader.sol";
 
 import {FeaturesLib} from "moonbirds-inchain/gen/Features.sol";

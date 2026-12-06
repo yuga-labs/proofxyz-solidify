@@ -6,7 +6,8 @@ import "forge-std/console2.sol";
 import "forge-std/Test.sol";
 
 import {
-    IBucketStorage, Compressed
+    IBucketStorage,
+    Compressed
 } from "solidify-contracts/IBucketStorage.sol";
 import {
     BucketStorageLib,
@@ -25,7 +26,7 @@ contract StubBucketStorage0 is IBucketStorage {
     }
 
     function numFieldsPerBucket() external pure returns (uint256[] memory) {
-        uint256[] memory ret = new uint[](2);
+        uint256[] memory ret = new uint256[](2);
         ret[0] = 2;
         ret[1] = 3;
         return ret;
@@ -48,7 +49,7 @@ contract StubBucketStorage1 is IBucketStorage {
     }
 
     function numFieldsPerBucket() external pure returns (uint256[] memory) {
-        uint256[] memory ret = new uint[](2);
+        uint256[] memory ret = new uint256[](2);
         ret[0] = 1;
         ret[1] = 5;
         return ret;

@@ -13,19 +13,20 @@ contract LabelledBucketLibTest is Test {
     function setUp() public {}
 
     function testFindFieldByLabel() public {
-        _testFindFieldByLabel(
+        assertFindFieldByLabel(
             hex"0001a10010a20011a30200a40201a50301a6", 0x0010, hex"a2"
         );
-        _testFindFieldByLabel(
+        assertFindFieldByLabel(
             hex"0001a10010a20011a30200a40201a5", 0x0200, hex"a4"
         );
     }
 
-    function _testFindFieldByLabel(
+    // Public so revert tests exercise an external call boundary.
+    function assertFindFieldByLabel(
         bytes memory data,
         uint16 label,
         bytes memory want
-    ) internal {
+    ) public {
         bytes memory field = data.findFieldByLabel(label, 1);
         assertEq(field.length, 1);
         assertEq(field, want);
@@ -37,7 +38,7 @@ contract LabelledBucketLibTest is Test {
                 LabelledBucketLib.LabelNotFound.selector, 0x0002
             )
         );
-        _testFindFieldByLabel(hex"0001a10010a2", 0x0002, hex"00");
+        this.assertFindFieldByLabel(hex"0001a10010a2", 0x0002, hex"00");
     }
 
     function testCannotFindFieldByLabelWithInvalidBounds() public {
@@ -49,6 +50,6 @@ contract LabelledBucketLibTest is Test {
                 0x0010
             )
         );
-        _testFindFieldByLabel(hex"0001a10010a2", 0x0012, hex"00");
+        this.assertFindFieldByLabel(hex"0001a10010a2", 0x0012, hex"00");
     }
 }

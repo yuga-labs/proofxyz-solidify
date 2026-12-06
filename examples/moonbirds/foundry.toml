@@ -7,6 +7,9 @@ gas_reports = ["*"]
 optimizer = true
 optimizer_runs = 9999
 ffi=true
+# The test fixture loads all 10,000 features and builds the full Merkle tree
+# in its constructor. Keep a finite budget above its >1 billion gas cost.
+gas_limit = 1_500_000_000
 no_match_test = "testAllBirbs"
 
 fs_permissions = [

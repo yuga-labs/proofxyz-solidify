@@ -7,10 +7,12 @@ import "forge-std/console2.sol";
 import "./TestLib.sol";
 
 import {AssetStorageManager} from "moonbirds-inchain/AssetStorageManager.sol";
-import {LayerStorageDeployer} from
-    "moonbirds-inchain/gen/LayerStorageDeployer.sol";
-import {TraitStorageDeployer} from
-    "moonbirds-inchain/gen/TraitStorageDeployer.sol";
+import {
+    LayerStorageDeployer
+} from "moonbirds-inchain/gen/LayerStorageDeployer.sol";
+import {
+    TraitStorageDeployer
+} from "moonbirds-inchain/gen/TraitStorageDeployer.sol";
 
 import {TraitType} from "moonbirds-inchain/gen/TraitStorageMapping.sol";
 

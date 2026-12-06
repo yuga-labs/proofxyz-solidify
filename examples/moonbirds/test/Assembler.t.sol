@@ -92,8 +92,9 @@ contract AssemblerTest is Test, FeaturesLoader {
         }
 
         if (!successArtwork && DEBUG) {
-            string memory path =
-                vm.writeTempFile(bmp, string.concat(vm.toString(iBirb), ".bmp"));
+            string memory path = vm.writeTempFile(
+                bmp, string.concat(vm.toString(iBirb), ".bmp")
+            );
             console2.log(path);
         }
 

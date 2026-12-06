@@ -12,14 +12,16 @@ import {
     LayerStorageMapping,
     LayerType
 } from "moonbirds-inchain/gen/LayerStorageMapping.sol";
-import {LayerStorageDeployer} from
-    "moonbirds-inchain/gen/LayerStorageDeployer.sol";
+import {
+    LayerStorageDeployer
+} from "moonbirds-inchain/gen/LayerStorageDeployer.sol";
 import {
     TraitStorageMapping,
     TraitType
 } from "moonbirds-inchain/gen/TraitStorageMapping.sol";
-import {TraitStorageDeployer} from
-    "moonbirds-inchain/gen/TraitStorageDeployer.sol";
+import {
+    TraitStorageDeployer
+} from "moonbirds-inchain/gen/TraitStorageDeployer.sol";
 
 /**
  * @notice Keeps records of all deployed BucketStorages that contain artwork
@@ -74,9 +76,10 @@ contract AssetStorageManager {
         LayerStorageMapping.StorageCoordinates memory coordinates =
             LayerStorageMapping.locate(layerType, layerID);
 
-        return _layerBundle.storages[coordinates.bucket.storageId].getBucket(
-            coordinates.bucket.bucketId
-        ).inflate().getField(coordinates.fieldId);
+        return _layerBundle.storages[coordinates.bucket.storageId]
+            .getBucket(coordinates.bucket.bucketId)
+            .inflate()
+            .getField(coordinates.fieldId);
     }
 
     /**
@@ -94,9 +97,10 @@ contract AssetStorageManager {
             TraitStorageMapping.locate(traitType, traitID);
 
         return string(
-            _traitBundle.storages[coordinates.bucket.storageId].getBucket(
-                coordinates.bucket.bucketId
-            ).inflate().getField(coordinates.fieldId)
+            _traitBundle.storages[coordinates.bucket
+                    .storageId].getBucket(coordinates.bucket.bucketId)
+                .inflate()
+                .getField(coordinates.fieldId)
         );
     }
 }

@@ -5,8 +5,9 @@ pragma solidity ^0.8.15;
 import "forge-std/console2.sol";
 import "forge-std/Test.sol";
 
-import {GroupStorageStorageDeployer} from
-    "./gen/GroupStorageStorageDeployer.sol";
+import {
+    GroupStorageStorageDeployer
+} from "./gen/GroupStorageStorageDeployer.sol";
 import {
     GroupStorageType,
     GroupStorageStorageMapping
@@ -61,9 +62,10 @@ contract IndexedBucketsTest is Test {
         GroupStorageStorageMapping.StorageCoordinates memory coords =
             GroupStorageStorageMapping.locate(typ, index);
 
-        return string(
-            bundle.loadUncompressed(coords.bucket).getField(coords.fieldId)
-        );
+        return
+            string(
+                bundle.loadUncompressed(coords.bucket).getField(coords.fieldId)
+            );
     }
 
     function testFieldAccess() public {

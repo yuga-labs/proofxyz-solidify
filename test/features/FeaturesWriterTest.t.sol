@@ -5,8 +5,9 @@ pragma solidity ^0.8.15;
 import "forge-std/console2.sol";
 import "forge-std/Test.sol";
 
-import {MerkleProof} from
-    "openzeppelin-contracts/utils/cryptography/MerkleProof.sol";
+import {
+    MerkleProof
+} from "openzeppelin-contracts/utils/cryptography/MerkleProof.sol";
 
 import {IBucketStorage} from "solidify-contracts/IBucketStorage.sol";
 import {
@@ -54,9 +55,9 @@ contract FeaturesWriterTest is Test {
     {
         BucketCoordinates memory bucket =
             BucketCoordinates({storageId: storageId, bucketId: bucketId});
-        return bundle.loadUncompressed(bucket).findFieldByLabel(
-            label, FeaturesLib.FEATURES_LENGTH
-        ).deserialise();
+        return bundle.loadUncompressed(bucket)
+            .findFieldByLabel(label, FeaturesLib.FEATURES_LENGTH)
+            .deserialise();
     }
 
     function _loadMapped(uint16 tokenId)
@@ -66,9 +67,9 @@ contract FeaturesWriterTest is Test {
     {
         BucketCoordinates memory bucket = FeaturesStorageMapping.locate(tokenId);
 
-        return bundle.loadUncompressed(bucket).findFieldByLabel(
-            tokenId, FeaturesLib.FEATURES_LENGTH
-        ).deserialise();
+        return bundle.loadUncompressed(bucket)
+            .findFieldByLabel(tokenId, FeaturesLib.FEATURES_LENGTH)
+            .deserialise();
     }
 
     function testFieldAccess() public {

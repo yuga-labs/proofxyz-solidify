@@ -9,10 +9,12 @@ import {LabelledBucketLib} from "solidify-contracts/LabelledBucketLib.sol";
 import {BucketCoordinates} from "solidify-contracts/BucketStorageLib.sol";
 
 import {Features, FeaturesLib} from "moonbirds-inchain/gen/Features.sol";
-import {FeaturesStorageMapping} from
-    "moonbirds-inchain/gen/FeaturesStorageMapping.sol";
-import {FeaturesStorageDeployer} from
-    "moonbirds-inchain/gen/FeaturesStorageDeployer.sol";
+import {
+    FeaturesStorageMapping
+} from "moonbirds-inchain/gen/FeaturesStorageMapping.sol";
+import {
+    FeaturesStorageDeployer
+} from "moonbirds-inchain/gen/FeaturesStorageDeployer.sol";
 
 /**
  * @notice Keeps records of all deployed BucketStorages that contain Moobird
@@ -49,7 +51,10 @@ contract FeaturesStorageManager {
     {
         BucketCoordinates memory bucket = FeaturesStorageMapping.locate(tokenId);
 
-        return _bundle.storages[bucket.storageId].getBucket(bucket.bucketId)
-            .inflate().findFieldByLabel(uint16(tokenId), 7).deserialise();
+        return _bundle.storages[bucket.storageId]
+            .getBucket(bucket.bucketId)
+            .inflate()
+            .findFieldByLabel(uint16(tokenId), 7)
+            .deserialise();
     }
 }
